@@ -19,7 +19,6 @@ const ServerItem = ({ server }) => {
         },
       })
       .then((response) => {
-        console.log(server.name, " joined is ", response.data.is_joined);
         response.data.is_joined ? setjoined(true) : setjoined(false);
       })
       .catch((err) => {
@@ -27,24 +26,23 @@ const ServerItem = ({ server }) => {
       });
   }, []);
 
-
-  const deleteServer = ()=>{
+  const deleteServer = () => {
     axios
-    .post("http://localhost:4000/api/server/delete",{
-      serverId: server._id,
-    })
-    .then(()=>{
-      success('deleted server Successfully!')
-    })
-    .catch((e)=>{
-      console.log('error in leaving group '+ e);
-      error("an error occured while deleting")
-    })
+      .post("http://localhost:4000/api/server/delete", {
+        serverId: server._id,
+      })
+      .then(() => {
+        success("Deleted server");
+      })
+      .catch((e) => {
+        console.log("error in leaving group " + e);
+        error("An error occurred while deleting");
+      });
   };
 
   const changejoined = () => {
     if (server.owner._id === userId) {
-      error("Owner cannot leave the Server!");
+      error("Owner cannot leave the server");
       return;
     }
 
@@ -54,79 +52,77 @@ const ServerItem = ({ server }) => {
           serverId: server._id,
         })
         .then((response) => {
-          console.log("response from /server/join ", response.data);
-
           if (response.data.success) {
-            success(`Joined the '${server.name}' server!`);
+            success(`Joined ${server.name}`);
             setMembers(members + 1);
             setjoined(true);
           } else if (response.data.failure) {
-            error(`Left the '${server.name}' server`);
+            error(`Left ${server.name}`);
             setMembers(members - 1);
             setjoined(false);
           } else {
-            error("Error occured! Try Again");
+            error("Error occurred, try again");
           }
         })
         .catch((e) => {
           console.log(e);
-          error("sorry an error occured!");
+          error("An error occurred");
         });
     };
+
     if (joined && server.members.length >= server.maxMembers) {
       joinRequest();
       return;
     }
     if (server.members.length >= server.maxMembers) {
-      error("This Server is Full!");
+      error("This server is full");
       return;
     }
     joinRequest();
   };
 
+  const isOwner = server.owner?._id === userId;
+  const isFull = server.members.length >= server.maxMembers && !joined;
+
   return (
-    <div className="bg-slate-200 hover:bg-slate-300 transition-all border-2 border-slate-200 rounded mb-2 last:mb-0 flex justify-start p-2 items-center w-full h-fit ">
-      <div className="grow">
-        <h3 className="capitalize text-lg tracking-wide font-medium opacity-90">
+    <div className="p-3 rounded-[var(--radius-md)] bg-[var(--bg-surface)] hover:bg-[var(--bg-active)] border border-[var(--border-subtle)] flex items-center justify-between gap-3 w-full transition-colors">
+      <div className="min-w-0 flex-1">
+        <h3 className="text-[length:var(--text-sm)] font-medium text-[var(--text-primary)] truncate">
           {server.name}
         </h3>
-        <h3 className="capitailize tracking-wide leading-4">
-          owner:{" "}
-          <span className="font-normal capitalize">
-            {server.owner.username}
-          </span>
-        </h3>
+        <p className="text-[length:var(--text-xs)] text-[var(--text-muted)] truncate">
+          Owner: {server.owner?.username}
+        </p>
       </div>
-      <div className="w-[20%]">
+
+      <div className="text-[length:var(--text-xs)] text-[var(--text-secondary)] tabular-nums shrink-0">
         {members}/{server.maxMembers}
       </div>
-      
-      {/* TO DO - Owner can delete his own server here  - done bro*/}
-      {server.owner._id === userId
-        ?<button onClick={deleteServer} className="text-white bg-red-700 rounded border-0 w-[6vw] h-[2vw]">
-          Delete
-          </button>
-          :<button
-          className={
-            (server.members.length >= server.maxMembers
-              ? !joined
-                ? "bg-red-500"
-                : "bg-gray-500"
-              : joined
-              ? "bg-gray-500"
-              : "bg-green-500") + " rounded text-white w-[6vw] h-[2vw]"
-          }
-          onClick={changejoined}
+
+      {isOwner ? (
+        <button
+          type="button"
+          onClick={deleteServer}
+          className="h-8 px-3 rounded-[var(--radius-sm)] text-[length:var(--text-xs)] font-medium bg-[var(--semantic-danger)] text-[var(--accent-text)] hover:opacity-90 transition-opacity shrink-0"
         >
-          {server.members.length >= server.maxMembers
-            ? !joined
-              ? "Full"
-              : "joined"
-            : !joined
-            ? "join"
-            : "joined"}
-        </button>}
-      <ToastContainer position="top-right" />
+          Delete
+        </button>
+      ) : (
+        <button
+          type="button"
+          onClick={changejoined}
+          className={`h-8 px-3 rounded-[var(--radius-sm)] text-[length:var(--text-xs)] font-medium transition-colors shrink-0 ${
+            isFull
+              ? "bg-[var(--bg-elevated)] text-[var(--text-muted)] border border-[var(--border-subtle)] cursor-not-allowed"
+              : joined
+              ? "bg-[var(--bg-elevated)] hover:bg-[var(--bg-active)] text-[var(--text-secondary)] border border-[var(--border-strong)]"
+              : "bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--accent-text)]"
+          }`}
+        >
+          {isFull ? "Full" : joined ? "Joined" : "Join"}
+        </button>
+      )}
+      <ToastContainer position="top-right" theme="dark" />
     </div>
   );
 };

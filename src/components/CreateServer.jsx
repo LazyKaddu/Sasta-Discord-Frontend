@@ -2,20 +2,21 @@ import React, { useState } from "react";
 import axios from "axios";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { HiOutlineX } from "react-icons/hi";
 
 function CreateServerForm({ allServers, setAllServers, server }) {
   const [serverName, setServerName] = useState("");
   const [serverMembers, setServerMembers] = useState(2);
 
-  const notifySuccess = () => toast.success("server created successfully!");
-  const notifyError = () => toast.error("sorry error occured!");
+  const notifySuccess = () => toast.success("Server created");
+  const notifyError = () => toast.error("Failed to create server");
 
   const setThings = (response) => {
     setServerName("");
     setServerMembers(2);
-    setAllServers([...allServers, response.data.server]);
-    console.log("response from /server/create- ", response.data);
-    console.log("all servers- ", allServers);
+    if (setAllServers && response.data?.server) {
+      setAllServers([...(allServers || []), response.data.server]);
+    }
   };
 
   const handleCreateServer = (e) => {
@@ -41,64 +42,76 @@ function CreateServerForm({ allServers, setAllServers, server }) {
 
   return (
     <div className="w-full flex justify-center">
-      <div className="w-[25vw] h-full ">
-        <form
-          onSubmit={handleCreateServer}
-          method="post"
-          className="size-full flex flex-col items-center justify-center gap-5
-          bg-slate-300 rounded px-6 pt-4 pb-8"
-        >
-          <h1 className="text-3xl font-semibold tracking-wide py-1 opacity-90">
-            Create new server
-          </h1>
-          <div className="flex flex-col gap-1 items-stretch w-full">
-            <label className="font-semibold text-sm tracking-wider opacity-95 text-green-600 uppercase">
-              SERVER NAME{" "}
-              {!serverName && <span className="text-red-500 text-md">*</span>}
+      <div className="w-full max-w-md bg-[var(--bg-elevated)] border border-[var(--border-strong)] rounded-[var(--radius-lg)] p-6">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-[length:var(--text-md)] font-semibold text-[var(--text-primary)]">
+            Create server
+          </h2>
+          {server && (
+            <button
+              type="button"
+              onClick={server}
+              aria-label="Close"
+              className="w-8 h-8 rounded-[var(--radius-sm)] flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-active)] transition-colors"
+            >
+              <HiOutlineX className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        <form onSubmit={handleCreateServer} method="post" className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label className="text-[length:var(--text-sm)] font-medium text-[var(--text-secondary)]">
+              Server name
+              {!serverName && (
+                <span className="text-[var(--semantic-danger)] ml-1">*</span>
+              )}
             </label>
             <input
               onChange={(e) => setServerName(e.target.value)}
               value={serverName}
-              className="text-lg px-3 py-1 rounded text-green-500 bg-white border-2 outline-none border-green-300 tracking-wide"
+              placeholder="Enter a server name"
+              className="h-10 px-3 rounded-[var(--radius-sm)] bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[length:var(--text-base)] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] outline-none transition-colors"
               type="text"
               required
             />
           </div>
-          <div className="flex flex-col gap-1 items-stretch w-full">
-            <label className="font-semibold text-sm tracking-wider opacity-95 text-green-600 uppercase">
-              MEMBERS LIMIT{" "}
+
+          <div className="flex flex-col gap-1.5">
+            <label className="text-[length:var(--text-sm)] font-medium text-[var(--text-secondary)]">
+              Member limit
               {!serverMembers && (
-                <span className="text-red-500 text-md">*</span>
+                <span className="text-[var(--semantic-danger)] ml-1">*</span>
               )}
             </label>
             <input
               onChange={(e) => setServerMembers(e.target.value)}
               value={serverMembers}
-              className="text-lg px-3 py-1 rounded text-green-500 bg-white border-2 outline-none border-green-300 tracking-wide"
+              className="h-10 px-3 rounded-[var(--radius-sm)] bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[length:var(--text-base)] text-[var(--text-primary)] focus:border-[var(--accent)] outline-none transition-colors tabular-nums"
               type="number"
               required
               min={2}
               max={10}
             />
           </div>
-          <div className="w-full flex justify-around gap-">
-            <div
-              className="w-[45%] px-3 py-2 bg-red-500 hover:bg-red-600 transition-all
-           text-white rounded font-semibold tracking-wide text-center cursor-pointer"
-              onClick={server}
-            >
-              Close
-            </div>
+
+          <div className="flex items-center justify-end gap-2 pt-2">
             <button
-              className="w-[45%] px-3 py-2 bg-indigo-500 hover:bg-indigo-600
-           text-white rounded font-semibold tracking-wide transition-all"
+              type="button"
+              onClick={server}
+              className="h-9 px-4 rounded-[var(--radius-sm)] bg-[var(--bg-surface)] hover:bg-[var(--bg-active)] border border-[var(--border-subtle)] text-[length:var(--text-sm)] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            >
+              Cancel
+            </button>
+            <button
               type="submit"
+              className="h-9 px-4 rounded-[var(--radius-sm)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[length:var(--text-sm)] font-medium text-[var(--accent-text)] transition-colors"
             >
               Create
             </button>
           </div>
         </form>
-        <ToastContainer position="top-right" />
+        <ToastContainer position="top-right" theme="dark" />
       </div>
     </div>
   );

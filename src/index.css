@@ -2,9 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  /* Surfaces */
+  --bg-base: #090b0f;
+  --bg-surface: #0f1218;
+  --bg-elevated: #161a22;
+  --bg-active: #1e2430;
 
-*{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  /* Borders */
+  --border-subtle: rgba(226, 232, 240, 0.08);
+  --border-strong: rgba(226, 232, 240, 0.14);
+
+  /* Text */
+  --text-primary: #eef1f6;
+  --text-secondary: #9ca5b4;
+  --text-muted: #636d7e;
+
+  /* Accent (very off-blue) */
+  --accent: #4f709c;
+  --accent-hover: #5e82b3;
+  --accent-muted: rgba(79, 112, 156, 0.16);
+  --accent-text: #f8fafc;
+
+  /* Semantic */
+  --semantic-success: #3e8e63;
+  --semantic-danger: #b84a4a;
+  --semantic-warning: #b8893a;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: dark;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }

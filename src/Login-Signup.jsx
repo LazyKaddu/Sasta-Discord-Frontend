@@ -1,22 +1,23 @@
-import React, { useState } from 'react'
-import Signup from './components/Signup';
-import Login from './components/Login';
+import React, { useState } from "react";
+import Signup from "./components/Signup";
+import Login from "./components/Login";
 
 const LoginSignup = () => {
-    const [isLogin, setisLogin] = useState(false);
+  const [isLogin, setisLogin] = useState(false);
 
-    const changeState = (e)=>{
-        setisLogin(!isLogin);
-    }
+  const changeState = () => {
+    setisLogin((prev) => !prev);
+  };
 
   return (
-    <div>
-      { isLogin
-        ? <Login isLogin={isLogin} changeState={changeState}/>
-        : <Signup isLogin={isLogin} changeState={changeState}/>
-      }
-    </div>
-  )
-}
+    <main className="min-h-screen w-full bg-[var(--bg-base)] text-[var(--text-primary)] flex items-center justify-center p-6">
+      {isLogin ? (
+        <Login isLogin={isLogin} changeState={changeState} />
+      ) : (
+        <Signup isLogin={isLogin} changeState={changeState} />
+      )}
+    </main>
+  );
+};
 
-export default LoginSignup
+export default LoginSignup;

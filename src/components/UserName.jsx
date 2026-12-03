@@ -1,23 +1,31 @@
 import React from "react";
-import { HiOutlineUser, HiOutlineMenu } from "react-icons/hi";
+import { HiOutlineUser } from "react-icons/hi";
 
-const UserName = ({ image, userName, styles, createServer, setCreateServer }) => {
+const UserName = ({ image, userName, styles }) => {
   return (
     <div
-      className="flex justify-evenly gap-2 text-2xl items-center bg-white w-[100%] py-4 mt-3 rounded-lg"
+      className="w-full h-14 shrink-0 px-3 py-2 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center gap-3"
       style={styles}
     >
-      {/* <img
-        src={image}
-        className="rounded-[100%] w-[20%] h-[75%] drop-shadow-sm bg-[#cdc3fc]"
-      /> */}
-      <span className="rounded-full text-center p-2 drop-shadow-sm bg-[#e1daf7]">
-        <HiOutlineUser />
-      </span>
-      {!styles && <p className="font-sans w-[50%] text-center overflow-hidden scroll-auto">
-        {userName}
-      </p>}
-    </div >
+      <div className="w-8 h-8 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] shrink-0 overflow-hidden">
+        {image ? (
+          <img src={image} alt={userName || "User"} className="w-full h-full object-cover" />
+        ) : (
+          <HiOutlineUser className="w-4 h-4" />
+        )}
+      </div>
+
+      {!styles && (
+        <div className="min-w-0 flex-1 flex flex-col">
+          <p className="text-[length:var(--text-sm)] font-medium text-[var(--text-primary)] truncate leading-tight">
+            {userName || "Guest"}
+          </p>
+          <span className="text-[length:var(--text-xs)] text-[var(--text-muted)] leading-tight">
+            Online
+          </span>
+        </div>
+      )}
+    </div>
   );
 };
 

@@ -1,88 +1,84 @@
 import React from "react";
 import MainBody from "./components/MainBody";
-import EatingMonster from "./assets/eatingMonster.png";
-import RedMonster from "./assets/redmonster.png";
+import { HiOutlineExternalLink, HiOutlineUser } from "react-icons/hi";
+
+const DEVELOPERS = [
+  {
+    name: "Nikhil Bhatt",
+    role: "Developer",
+    instagram: "https://www.instagram.com/nikhill.py/",
+    linkedin: "https://www.linkedin.com/in/nikhilbhatt69/",
+  },
+  {
+    name: "Aashish Negi",
+    role: "Developer",
+    instagram: "https://www.instagram.com/nikhill.py/",
+    linkedin: "https://www.linkedin.com/in/nikhilbhatt69/",
+  },
+];
 
 const SupportSec = () => {
   return (
-    <div className="bg-[#5865F2] h-full w-full flex">
-      <div className="w-[30%]">
-        <img
-          className="relative left-[18vw] top-[5vw] rotate-[-45deg] w-[10vw] h-[auto] z-[1]"
-          src={EatingMonster}
-        />
-        <img
-          className="relative fill-transparent"
-          src={RedMonster}
-        />
-      </div>
-      <div className="w-[70%] h-[90%] flex flex-col justify-center z-[2] text-[#5865F2]">
-        <div className="text-6xl text-white mb-14 font-serif ">Support</div>
-        <div className="h-[80%] bg-white rounded-l-xl px-3 py-2">
-          <div className="flex w-full h-[57%]">
-            <div className="h-full w-[70%]">
-              <h1 className="text-[#5865F2] text-6xl font-mono m-4">
-                Enjoyed Using Mehenga Discord?
-              </h1>
-              <p className="text-[#5865F2] text-xl m-4 opacity-90 font">
-                you can Support us by following us on linkedin or instagram!
-              </p>
-            </div>
-            <div className="w-[30%] h-">
-              <img className="w-full h-full" src="https://imgs.search.brave.com/mxZvYUwkFttDet6g2AgQMC1Amg-3fhYQkYygsm3DpRo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pbWcu/ZnJlZXBpay5jb20v/ZnJlZS12ZWN0b3Iv/Y2FydG9vbi1wZW9w/bGUtbG9va2luZy11/cF8yMy0yMTQ4OTc1/MTg2LmpwZw" alt="" />
-            </div>
-          </div>
-          <div className="flex gap-2 justify-start w-full h-[37%] px-5">
-            <div className="flex justify-around w-[35%] mt-2">
-              <img
-                className="h-[75%] rounded-[23%] Shadow-[#d946ef] transition ease-in-out object-cover"
-                src="https://imgs.search.brave.com/gPZT1daGnqAjIB8yW5fG0cUuGqNhb3ZbYQqVY8Gy6S8/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy90/aHVtYi85Lzk1L0lu/c3RhZ3JhbV9sb2dv/XzIwMjIuc3ZnLzIy/MHB4LUluc3RhZ3Jh/bV9sb2dvXzIwMjIu/c3ZnLnBuZw"
-              />
-              <img
-                className="h-[75%] rounded-[23%] object-cover shadow-2xl shadow-blue-400 hover:shadow-blue-500 transition ease-in-out"
-                src="https://imgs.search.brave.com/GpB5WQlesvec2MXDXDV3SmKb0pzSJzyH667WAzbxGcs/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy9j/L2NhL0xpbmtlZElu/X2xvZ29faW5pdGlh/bHMucG5n"
-              />
-            </div>
-            <div className="w-[45%] flex flex-col text-center">
-              <div className="font-mono w-full text-center text-2xl font-black my-1 tracking-wide shadow-md">
-                Developed by-
-              </div>
-              <div className="w-full h-full flex justify-center gap-8 px-5 py-2">
-                <div className="w-full h-full ">
-                  <div className="text-xl font-semibold tracking-wide mb-1 shadow-lg ">
-                    Nikhil Bhatt
-                  </div>
-                  <div className="opacity-95">
-                    <a href="https://www.instagram.com/nikhill.py/">
-                      Instagram
-                    </a>
-                  </div>
-                  <div className="opacity-95">
-                    <a href="https://www.linkedin.com/in/nikhilbhatt69/">
-                      LinkedIn
-                    </a>
-                  </div>
+    <div className="max-w-5xl mx-auto px-6 py-12 flex flex-col gap-8">
+      <header className="flex flex-col gap-3 max-w-2xl">
+        <h1 className="text-[length:var(--text-2xl)] leading-[1.15] font-semibold tracking-[-0.02em] text-[var(--text-primary)]">
+          Support
+        </h1>
+        <p className="text-[length:var(--text-md)] text-[var(--text-secondary)] leading-relaxed">
+          Enjoyed using Mehenga Discord? You can support the project by
+          following the developers on LinkedIn or Instagram.
+        </p>
+      </header>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-[length:var(--text-lg)] font-medium text-[var(--text-primary)]">
+          Developed by
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {DEVELOPERS.map((dev) => (
+            <div
+              key={dev.name}
+              className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-[10px] p-6 flex flex-col gap-5"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-[8px] bg-[var(--bg-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] shrink-0">
+                  <HiOutlineUser className="w-[18px] h-[18px]" />
                 </div>
-                <div className="w-full h-full ">
-                  <div className="text-xl font-semibold tracking-wide mb-1 shadow-lg">
-                    Aashish Negi
-                  </div>
-                  <div className=" opacity-95">
-                    <a href="https://www.instagram.com/nikhill.py/">
-                      Instagram
-                    </a>
-                  </div>
-                  <div className=" opacity-95">
-                    <a href="https://www.linkedin.com/in/nikhilbhatt69/">
-                      LinkedIn
-                    </a>
-                  </div>
+                <div className="flex flex-col">
+                  <span className="text-[length:var(--text-md)] font-medium text-[var(--text-primary)]">
+                    {dev.name}
+                  </span>
+                  <span className="text-[length:var(--text-xs)] text-[var(--text-muted)]">
+                    {dev.role}
+                  </span>
                 </div>
               </div>
+
+              <div className="flex items-center gap-3">
+                <a
+                  href={dev.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-[6px] bg-[var(--bg-elevated)] hover:bg-[var(--bg-active)] border border-[var(--border-subtle)] text-[length:var(--text-sm)] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150"
+                >
+                  <span>Instagram</span>
+                  <HiOutlineExternalLink className="w-4 h-4" />
+                </a>
+                <a
+                  href={dev.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-[6px] bg-[var(--bg-elevated)] hover:bg-[var(--bg-active)] border border-[var(--border-subtle)] text-[length:var(--text-sm)] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-150"
+                >
+                  <span>LinkedIn</span>
+                  <HiOutlineExternalLink className="w-4 h-4" />
+                </a>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 };

@@ -1,82 +1,99 @@
-.FocusOn{
-    border: none;
-    outline: none;
+.FocusOn {
+  border: none;
+  outline: none;
 }
 
-/* LOGIN/REGISTER FORM STYLES */
-.MorphismShadow{
-    border: 2px solid rgb(10, 16, 32);
-    transition: 0.3s ease-in-out;
+/* Auth / card surface */
+.MorphismShadow {
+  border: 1px solid var(--border-subtle);
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
 }
 
-.MorphismShadow:hover{
-    box-shadow: 0 0 50px rgb(7, 12, 24);
+.MorphismShadow:hover {
+  border-color: var(--border-strong);
 }
 
-/* SIDEBAR STYLES */
+/* Sidebar */
 details > summary {
-    list-style: none;
+  list-style: none;
 }
 
-/* CONTACT PAGE STYES */
+/* Contact form */
 #contact-input > #contact-span {
-    transition: 0.4s;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    font-size var(--duration-fast) var(--ease-standard);
 }
+
 #contact-input input:focus ~ #contact-span,
-#contact-input textarea:focus ~ #contact-span{
-    color: #ea326f;
-    font-size: 14px;
-    transform: translateY(-20px);
+#contact-input textarea:focus ~ #contact-span {
+  color: var(--accent-hover);
+  font-size: var(--text-xs);
+  transform: translateY(-20px);
 }
 
 #contact-input input:valid ~ #contact-span,
-#contact-input textarea:valid ~ #contact-span{
-    color: rgb(37, 184, 37);
-    font-size: 14px;
-    transform: translateY(-20px);
+#contact-input textarea:valid ~ #contact-span {
+  color: var(--semantic-success);
+  font-size: var(--text-xs);
+  transform: translateY(-20px);
 }
 
-#send-icon, #send-text {
-    transition: 0.25s;
+#send-icon,
+#send-text {
+  transition: transform var(--duration-fast) var(--ease-standard);
 }
 
-#contact-send-button:hover #send-icon, 
+#contact-send-button:hover #send-icon,
 #contact-send-button:hover #send-text {
-    transform: translateY(-45px);
+  transform: translateY(-44px);
 }
 
-/* scrollbar */
-::-webkit-scrollbar{
-    width: 10px;
-    background-color: transparent;
-    cursor: pointer;
-    
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
 }
 
-::-webkit-scrollbar-thumb{
-    background-color: rgb(85, 246, 171);
-    border-radius: 10px 0 10px 0;
-    cursor: grab;
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background-color: transparent;
 }
 
-.Scrollbar::-webkit-scrollbar-thumb{
-    background-color: azure;
-    border-radius: 0 10px 10px 0;
-    cursor: grab;
+::-webkit-scrollbar-track {
+  background-color: transparent;
 }
 
-.serversScrollbar::-webkit-scrollbar-thumb{
-    background-color: rgb(53, 169, 66);
-    border-radius: 0px 2px 2px 0px;
-    height: 20%;
-    cursor: grab;
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: var(--radius-sm);
 }
 
-.messageScrollbar::-webkit-scrollbar-thumb{
-    background-color: transparent;
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--bg-active);
 }
 
-/* 
-.Shadow-{col}{
-    box-shadow: 0 0 10px var(--col);
-} */
+.Scrollbar::-webkit-scrollbar-thumb,
+.serversScrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.Scrollbar::-webkit-scrollbar-thumb:hover,
+.serversScrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--bg-active);
+  border-color: var(--border-strong);
+}
+
+.messageScrollbar::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+
+.messageScrollbar:hover::-webkit-scrollbar-thumb {
+  background-color: var(--border-subtle);
+}

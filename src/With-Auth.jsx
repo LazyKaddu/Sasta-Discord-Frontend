@@ -28,7 +28,11 @@ const WithAuth = (Component) => {
     }, []);
 
     if (loading) {
-      return <div className="w-full h-[100vh] flex justify-center items-center bg-blue-950 text-3xl text-white text-pretty">Please wait we are loading your page</div>;
+      return (
+        <div className="min-h-screen w-full flex items-center justify-center p-6 bg-[var(--bg-base)] text-[var(--text-secondary)] text-[length:var(--text-base)] font-normal">
+          Checking session...
+        </div>
+      );
     }
 
     if (!isLoggedIn) {
